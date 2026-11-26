@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{ $title }}</title><style>body{font:15px Arial;background:#f4f7fb;color:#172033}.wrap{max-width:850px;margin:35px auto;background:white;padding:25px;border-radius:10px}form.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}label{display:grid;gap:6px}input,select,textarea{font:inherit;padding:9px;border:1px solid #ccd3df;border-radius:6px}textarea{min-height:60px}.wide{grid-column:1/-1}button,a{background:#1769aa;color:white;padding:10px 14px;border:0;border-radius:6px;text-decoration:none;cursor:pointer}.error{color:#b42318} @media(max-width:600px){form.grid{grid-template-columns:1fr}.wide{grid-column:auto}}</style></head><body><main class="wrap"><h1>{{ $title }}</h1><a href="{{ route('subscribers.index') }}">← Balik sa listahan</a>
+@if($errors->any())<ul class="error">@foreach($errors->all() as $error)<li>{{ $error }}</li>@endforeach</ul>@endif
+<form class="grid" method="POST" action="{{ $action }}">@csrf @if($method !== 'POST')@method($method)@endif
+<label>Subscriber name *<input required maxlength="100" name="subscriber_name" value="{{ old('subscriber_name',$subscriber->subscriber_name) }}"></label>
+<label>Account number<input maxlength="6" name="account_no" value="{{ old('account_no',$subscriber->account_no) }}"></label>
+<label>Serial number<input maxlength="50" name="serial_no" value="{{ old('serial_no',$subscriber->serial_no) }}"></label>
+<label>Phone<input maxlength="20" name="subscriber_phone" value="{{ old('subscriber_phone',$subscriber->subscriber_phone) }}"></label>
+<label>Email<input type="email" maxlength="100" name="subscriber_email" value="{{ old('subscriber_email',$subscriber->subscriber_email) }}"></label>
+<label>Status<select name="status">@foreach(['ACTIVE','INACTIVE','SUSPENDED','DISCONNECTED'] as $status)<option @selected(old('status',$subscriber->status ?: 'ACTIVE')===$status)>{{ $status }}</option>@endforeach</select></label>
+<label>Activation date<input type="date" name="activation_date" value="{{ old('activation_date',$subscriber->activation_date?->format('Y-m-d')) }}"></label>
+<label>Subscription start<input type="date" name="subscription_start_date" value="{{ old('subscription_start_date',$subscriber->subscription_start_date?->format('Y-m-d')) }}"></label>
+<label>Billing frequency<select name="billing_frequency">@foreach(['monthly','quarterly','semi_annual','annual'] as $frequency)<option value="{{ $frequency }}" @selected(old('billing_frequency',$subscriber->billing_frequency ?: 'monthly')===$frequency)>{{ ucfirst(str_replace('_',' ',$frequency)) }}</option>@endforeach</select></label>
+<label>Next billing date<input type="date" name="next_billing_date" value="{{ old('next_billing_date',$subscriber->next_billing_date?->format('Y-m-d')) }}"></label>
+<label>Payment terms<select name="payment_terms">@foreach(['postpaid','prepaid'] as $term)<option value="{{ $term }}" @selected(old('payment_terms',$subscriber->payment_terms ?: 'postpaid')===$term)>{{ ucfirst($term) }}</option>@endforeach</select></label>
+<label>Outstanding balance<input type="number" min="0" step="0.01" name="outstanding_balance" value="{{ old('outstanding_balance',$subscriber->outstanding_balance ?? '0.00') }}"></label>
+<label>Credit limit<input type="number" min="0" step="0.01" name="credit_limit" value="{{ old('credit_limit',$subscriber->credit_limit ?? '0.00') }}"></label>
+<label><span>Automatic invoice</span><span><input type="checkbox" name="auto_invoice" value="1" @checked(old('auto_invoice',$subscriber->auto_invoice ?? true))> Enabled</span></label>
+<label class="wide">Address<textarea name="subscriber_address">{{ old('subscriber_address',$subscriber->subscriber_address) }}</textarea></label>
+<div class="wide"><button type="submit">Save</button></div></form></main></body></html>

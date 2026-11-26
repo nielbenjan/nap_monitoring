@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\SubscriberController;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::redirect('/', '/subscribers');
+Route::resource('subscribers', SubscriberController::class)->except(['show']);
